@@ -27,8 +27,8 @@ public final class Constants {
 
     public static final String ANDROID_CERT = "Android Application Development";
     public static final String FLUTTER_CERT = "Flutter And Dart - The Complete Guide";
-    public static final String DIGITAL_CERT = "Digital Marketing And E-commerce";
-    public static final String AI_CERT = "Google AI Essentials";
+    public static final String DIGITAL_CERT = "Digital Marketing And E-commerce Certificate";
+    public static final String AI_CERT = "Google AI Essentials Certificate";
 
     public static final String YOUTUBE_URL = "https://www.youtube.com/@sangamgarg19";
     public static final String LINKEDIN_URL = "https://www.linkedin.com/in/sangam-garg/";
@@ -44,7 +44,7 @@ public final class Constants {
     public static final String INDIAN_STUDY_ASSET_URL = "/assets/indian.png";
 
     public static final String QUONOTE = "QuoNote App (Deployed) - Personal Project";
-    public static final String PORTFOLIO = "Portfolio Android Application";
+    public static final String PORTFOLIO = "Portfolio Android Application (Kotlin / MVVM)";
     public static final String MUSCLEPLAY = "Fitness Application (Android / Spring Boot)";
     public static final String INDIAN_STUDY = "Indian Study Group App – Freelance Work";
 
@@ -69,7 +69,7 @@ public final class Constants {
     public static final String POC_BANNER_URL = "/assets/bannerplaystore.png";
     public static final String MY_NAME = "Sangam Garg";
     public static final String WORKING_AS = "Assistant System Engineer @TCS";
-    public static final int MY_EXPERIENCE_IN_YEARS = 1;
+    public static final int MY_EXPERIENCE_IN_YEARS = 2;
     public static final String MY_EMAIL_ID = "Click to mail me - sangamgarg17@gmail.com";
     public static final String MY_EMAIL_ID_GMAIL = "Click to mail me through gmail - sangamgarg17@gmail.com";
     public static final String MAIL_TO_EMAIL = "mailto:" + MY_EMAIL_ID;
