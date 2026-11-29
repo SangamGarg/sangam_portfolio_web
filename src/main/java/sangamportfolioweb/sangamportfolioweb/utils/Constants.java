@@ -68,7 +68,7 @@ public final class Constants {
     public static final String TCS_LOGO_URL = "/assets/tcs.png";
     public static final String POC_BANNER_URL = "/assets/bannerplaystore.png";
     public static final String MY_NAME = "Sangam Garg";
-    public static final String WORKING_AS = "Assistant System Engineer @TCS";
+    public static final String WORKING_AS = "Java Developer @TCS";
     public static final int MY_EXPERIENCE_IN_YEARS = 2;
     public static final String MY_EMAIL_ID = "Click to mail me - sangamgarg17@gmail.com";
     public static final String MY_EMAIL_ID_GMAIL = "Click to mail me through gmail - sangamgarg17@gmail.com";
