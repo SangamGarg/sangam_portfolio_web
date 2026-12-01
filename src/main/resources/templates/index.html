@@ -7,8 +7,16 @@
     <title>Sangam's Portfolio</title>
     <meta name="description" content="Sangam Garg — software engineer, Java and mobile application developer. Explore experience, skills, projects and certifications."/>
     <link rel="stylesheet" href="/css/revamp.css" th:href="@{/css/revamp.css}"/>
+    <link rel="stylesheet" href="/css/profile-effects.css" th:href="@{/css/profile-effects.css}"/>
+    <link rel="stylesheet" href="/css/about-effects.css" th:href="@{/css/about-effects.css}"/>
+    <link rel="stylesheet" href="/css/banner-effects.css" th:href="@{/css/banner-effects.css}"/>
+    <link rel="stylesheet" href="/css/experience-effects.css" th:href="@{/css/experience-effects.css}"/>
+    <link rel="stylesheet" href="/css/skills-effects.css" th:href="@{/css/skills-effects.css}"/>
     <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } catch (e) {}</script>
 
+    <link rel="stylesheet" href="/css/projects-effects.css" th:href="@{/css/projects-effects.css}"/>
+    <link rel="stylesheet" href="/css/certificates-effects.css" th:href="@{/css/certificates-effects.css}"/>
+    <link rel="stylesheet" href="/css/contact-effects.css" th:href="@{/css/contact-effects.css}"/>
 </head>
 <body>
 <a class="skip-link" href="#profile">Skip to content</a>
@@ -44,14 +52,22 @@
 </nav>
 <main>
 <section id="profile">
+    <div class="profile-atmosphere" aria-hidden="true"></div>
     <div class="section__pic-container">
         <img th:src="@{${profilepic}}" th:alt="${myName}"/>
+        <div class="profile-tech" aria-hidden="true">
+            <span class="tech-float tech-java"><svg viewBox="0 0 32 32" fill="none"><path d="M13 16c-8-7 9-7 4-15M18 15c-4-4 8-6 5-11" stroke="#f48c45" stroke-width="2" stroke-linecap="round"/><path d="M6 18h17v5c0 6-17 6-17 0zM23 19h3c5 0 3 6-3 6M3 29h24" stroke="#72a9e7" stroke-width="2" stroke-linecap="round"/></svg><span>Java</span></span>
+            <span class="tech-float tech-spring"><svg viewBox="0 0 32 32"><path fill="#6db33f" d="M29 3C25 9 16 3 7 10 0 16 5 29 16 28 29 27 31 15 29 3Z"/><path d="M4 27C10 20 20 23 26 12" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/></svg><span>Spring Boot</span></span>
+            <span class="tech-float tech-kotlin"><svg viewBox="0 0 32 32"><defs><linearGradient id="profile-kotlin-gradient" x2="1" y2="1"><stop stop-color="#7657ff"/><stop offset="1" stop-color="#ff7849"/></linearGradient></defs><path d="M3 3h26L16 16l13 13H3z" fill="url(#profile-kotlin-gradient)"/></svg><span>Kotlin</span></span>
+            <span class="tech-float tech-android"><svg viewBox="0 0 32 32" fill="#3ddc84"><path d="M3 23a13 13 0 0 1 26 0z"/><path d="m7 5 4 7m14-7-4 7" stroke="#3ddc84" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="18" r="1.5" fill="#183c30"/><circle cx="22" cy="18" r="1.5" fill="#183c30"/></svg><span>Android</span></span>
+        </div>
     </div>
     <div class="section__text">
         <p class="section__text__p1">Hello, I'm</p>
         <h1 class="title" th:text="${myName}">Sangam Garg</h1>
         <h4 th:text="${workingAs}">Working At</h4>
         <div class="animated-text">
+            <div class="profile-typing" aria-hidden="true" hidden><span class="profile-typed"></span><span class="profile-caret"></span></div>
             <ul class="sec-texts">
                 <li th:each="title : ${titles}"><span th:text="${title}">Title</span></li>
             </ul>
@@ -68,7 +84,7 @@
             <a class="btn btn-color-1" href="#contact">Contact Info</a>
         </div>
         <div id="socials-container">
-            <a th:each="media : ${social}" th:href="@{${media.onClickAction}}" th:target="_blank" rel="noopener noreferrer">
+            <a th:each="media : ${social}" th:href="@{${media.onClickAction}}" th:target="_blank" rel="noopener noreferrer" th:attr="data-tooltip=${media.altName},aria-label=${media.altName}">
                 <img
                         th:src="@{${media.assetUrl}}"
                         th:alt="${media.altName}"
@@ -77,107 +93,92 @@
             </a>
         </div>
     </div>
+    <a class="profile-scroll" href="#about"><span class="profile-scroll-mouse" aria-hidden="true"></span><span>Scroll to explore</span><svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16"><path d="m5 7 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
 </section>
 
 <section id="about">
-    <p class="section__text__p1">Get To Know More</p>
-    <h2 class="title">About Me</h2>
+    <div class="about-atmosphere" aria-hidden="true"></div>
+    <header class="about-heading" data-about-reveal>
+        <p class="section__text__p1">Get To Know More</p>
+        <h2 class="title">About <span>Me</span></h2>
+        <div class="about-underline" aria-hidden="true"></div>
+    </header>
     <div class="section-container">
-        <div class="section__pic-container">
-            <img
-                    th:src="@{${aboutpic}}"
-                    th:alt="${myName}"
-                    loading="lazy" decoding="async" class="about-pic"
-            />
+        <div class="section__pic-container about-portrait" data-about-reveal>
+            <div class="about-photo-frame">
+                <img th:src="@{${aboutpic}}" th:alt="${myName}" loading="lazy" decoding="async" class="about-pic"/>
+            </div>
+            <div class="about-badge">
+                <span class="about-badge-number" th:text="${myExpInYear}">exp</span>
+                <span>Years of professional<br/>experience</span>
+            </div>
         </div>
         <div class="about-details-container">
             <div class="about-containers">
-                <div class="details-container">
-                    <img
-                            th:src="@{${experience}}"
-                            alt="Experience icon"
-                            class="icon"
-                    />
+                <div class="details-container about-card" data-about-reveal>
+                    <div class="about-icon-wrap"><img th:src="@{${experience}}" alt="Experience icon" class="icon"/></div>
                     <h3>Experience</h3>
-                    <p><span th:text="${myExpInYear}">exp</span> years (Professional)<br/>3+ years
-                        (Non-Professional)<br/>Java and Android Development <em>
-                        </em></p>
+                    <div class="about-metrics">
+                        <div><strong class="about-number" data-about-count th:text="${myExpInYear}">exp</strong><p>years (Professional)</p></div>
+                        <div><strong class="about-number" data-about-count>3+</strong><p>years (Non-Professional)</p></div>
+                    </div>
+                    <p class="about-card-foot">Java and Android Development</p>
                 </div>
-                <div class="details-container">
-                    <img
-                            th:src="@{${education}}"
-                            alt="Education icon"
-                            class="icon"
-                    />
+                <div class="details-container about-card" data-about-reveal style="--about-delay:100ms">
+                    <div class="about-icon-wrap"><img th:src="@{${education}}" alt="Education icon" class="icon"/></div>
                     <h3>Education</h3>
-                    <p>B.Tech (Computer Science & Engineering) <br/>IMS Engineering College, Ghaziabad <em> <br/>(2020 -
-                        2024)</em> <em><br/> CGPA
-                        - 8.1</em></p>
+                    <p class="about-degree">B.Tech (Computer Science &amp; Engineering)</p>
+                    <p>IMS Engineering College, Ghaziabad</p>
+                    <p><em>(2020 - 2024)</em></p>
+                    <div class="about-card-foot about-cgpa"><strong class="about-number" data-about-count>8.1</strong><span>CGPA</span></div>
                 </div>
             </div>
             <div class="text-container">
-                <p>
-                    Hey there! I'm Sangam Garg, your friendly neighborhood Software Engineer, hailing from the vibrant
+                <p data-about-reveal>
+                    Hey there! I'm <strong>Sangam Garg</strong>, your friendly neighborhood <strong>Software Engineer</strong>, hailing from the vibrant
                     city of Muzaffarnagar, Uttar Pradesh (India). With over <span th:text="${myExpInYear}">exp</span>
-                    years of experience in Software Development. A Big fan of JAVA and MOBILE DEVELOPMENT!
+                    years of experience in Software Development. A Big fan of <strong>JAVA and MOBILE DEVELOPMENT!</strong>
                 </p>
-                <p>
+                <p data-about-reveal style="--about-delay:90ms">
                     When I'm not busy optimizing code and squashing bugs, you can find me jamming to beatbox or in gym.
-                    I speak fluent English, Hindi, and of course, Java and Kotlin (they're practically my second
+                    I speak fluent English, Hindi, and of course, <strong>Java and Kotlin</strong> (they're practically my second
                     languages).
                 </p>
-
-                <p>If you're looking for a engineer who can bring creativity, technical skills, and a sprinkle of
-                    humor to the team, I'm your guy. Let's build something amazing!
+                <p class="about-quote" data-about-reveal style="--about-delay:180ms">If you're looking for a engineer who can bring creativity, technical skills, and a sprinkle of
+                    humor to the team, I'm your guy. <strong>Let's build something amazing!</strong>
                 </p>
             </div>
         </div>
     </div>
-    <img
-            th:src="@{${arrow.assetUrl}}"
-            th:alt="${arrow.altName}"
-            class="icon arrow"
-            th:onclick="@{location.href='./#'}"
-    />
+    <img th:src="@{${arrow.assetUrl}}" th:alt="${arrow.altName}" class="icon arrow" th:onclick="@{location.href='./#'}"/>
 </section>
 <section id="portfolio">
-    <p class="section__text__p1">Check out these</p>
-    <h2 class="title">Banners</h2>
-    <div class="experience-details-container">
-        <div class="about-containers">
-            <div class="details-container">
-                <div class="article-container">
-                    <a th:href="@{${portfolio}}" th:target="_blank" rel="noopener noreferrer" class="banner-link">
-                        <img loading="lazy" decoding="async" class="poc_banner" th:src="@{${banner}}" alt="Get My Portfolio Application"/>
-                    </a>
-                    <h3>Check out my portfolio application</h3>
-                </div>
-            </div>
-            <div class="details-container">
-                <div class="article-container">
-                    <a th:href="@{${coffee}}" th:target="_blank" rel="noopener noreferrer" class="banner-link">
-                        <img loading="lazy" decoding="async" class="poc_banner" th:src="@{${coffeeAsset}}" alt="Buy Me A Coffee"/>
-                    </a>
-                    <h3>Support Me</h3>
-                </div>
-            </div>
+    <div class="banner-atmosphere" aria-hidden="true"></div>
+    <div class="banner-heading" data-banner-reveal>
+        <p class="section__text__p1">Check out these</p>
+        <h2 class="title">Banners</h2>
+        <div class="banner-underline" aria-hidden="true"></div>
+    </div>
+    <div class="banner-grid">
+        <div class="banner-shell" data-banner-reveal style="--banner-delay:0ms">
+            <a class="banner-card banner-play" th:href="@{${portfolio}}" th:target="_blank" rel="noopener noreferrer">
+                <span class="banner-top"><span class="banner-brand-icon"><svg viewBox="0 0 40 44" aria-hidden="true"><path fill="#00c9ff" d="M3 2 26 23 3 42Z"/><path fill="#00df85" d="M3 2 32 17 26 23Z"/><path fill="#ff4565" d="M3 42 32 27 26 23Z"/><path fill="#ffcd00" d="M26 23 32 17 39 21Q41 23 38 25L32 27Z"/></svg></span><span class="banner-tag">ANDROID APP</span></span>
+                <span class="banner-media"><img loading="lazy" decoding="async" class="poc_banner" th:src="@{${banner}}" alt="Get My Portfolio Application"/></span>
+                <h3>Check out my portfolio application</h3>
+                <span class="banner-cta">Get it on Google Play<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+                <span class="banner-sr"> (opens in a new tab)</span>
+            </a>
+        </div>
+        <div class="banner-shell" data-banner-reveal style="--banner-delay:130ms">
+            <a class="banner-card banner-coffee" th:href="@{${coffee}}" th:target="_blank" rel="noopener noreferrer">
+                <span class="banner-top"><span class="banner-brand-icon"><svg viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="banner-steam"><path d="M13 11q-4 -4 0 -8M20 11q-4 -4 0 -8M27 11q-4 -4 0 -8"/></g><ellipse cx="20" cy="17" rx="13" ry="4"/><path d="m7 17 5 22q8 5 16 0l5 -22M10 26q10 4 20 0"/></svg></span><span class="banner-tag">SUPPORT</span></span>
+                <span class="banner-media"><img loading="lazy" decoding="async" class="poc_banner" th:src="@{${coffeeAsset}}" alt="Buy Me A Coffee"/></span>
+                <h3>Support Me</h3>
+                <span class="banner-cta">Buy me a coffee<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+                <span class="banner-sr"> (opens in a new tab)</span>
+            </a>
         </div>
     </div>
-
-    <!--    <div class="youtube-wrapper">-->
-    <!--        <div class="details-container">-->
-    <!--            &lt;!&ndash; First Banner &ndash;&gt;-->
-    <!--            <a th:href="@{${portfolio}}" th:target="_blank" rel="noopener noreferrer" class="banner-link">-->
-    <!--                <img loading="lazy" decoding="async" class="poc_banner" th:src="@{${banner}}" alt="Get My Portfolio Application"/>-->
-    <!--            </a>-->
-
-    <!--            &lt;!&ndash; Second Banner &ndash;&gt;-->
-    <!--            <a th:href="@{${coffee}}" th:target="_blank" rel="noopener noreferrer" class="banner-link">-->
-    <!--                <img loading="lazy" decoding="async" class="poc_banner" th:src="@{${coffeeAsset}}" alt="Buy Me A Coffee"/>-->
-    <!--            </a>-->
-    <!--        </div>-->
-    <!--    </div>-->
-
     <img
             th:src="@{${arrow.assetUrl}}"
             th:alt="${arrow.altName}"
@@ -186,39 +187,31 @@
     />
 </section>
 <section id="experience">
-    <p class="section__text__p1">Work</p>
-    <h2 class="title">Experience</h2>
-
-
-    <div class="experience-details-container">
-        <div class="about-containers">
-            <div class="details-container">
-                <div th:each="work : ${workExperience}">
-                    <img th:src="@{${work.assetUrl}}" th:alt="${work.altName}" alt="Talen Titan"
-                         style="width:200px; height:auto;"/>
-                    <div>
-                        <h2 th:text="${work.company}">Company Name</h2>
-                        <h3 th:text="${work.designation}">Designation</h3>
-                        <p th:text="${work.details}">Details</p>
+    <div class="career-atmosphere" aria-hidden="true"></div>
+    <header class="career-heading" data-career-reveal>
+        <p class="section__text__p1">Work</p>
+        <h2 class="title">Work <span>Experience</span></h2>
+        <div class="career-underline" aria-hidden="true"></div>
+    </header>
+    <div class="career-timeline">
+        <div class="career-track" aria-hidden="true"><div class="career-progress"></div></div>
+        <div class="career-entry" th:each="work : ${workExperience}" data-career-reveal>
+            <span class="career-node" aria-hidden="true"></span>
+            <div class="career-card">
+                <div class="career-company">
+                    <div class="career-logo"><img th:src="@{${work.assetUrl}}" th:alt="${work.altName}" alt="Talen Titan" loading="lazy"/></div>
+                    <div class="career-company-text">
+                        <h3 th:text="${work.company}">Company Name</h3>
+                        <p class="career-designation" th:text="${work.designation}">Designation</p>
                     </div>
                 </div>
+                <div class="career-meta" hidden></div>
+                <div class="career-metrics" hidden></div>
+                <p class="career-description" th:text="${work.details}">Details</p>
+                <div class="career-tech" hidden></div>
             </div>
         </div>
     </div>
-
-    <!--        <div class="client-wrapper">-->
-    <!--            <i id="left" class="fa-solid fa-angle-left"></i>-->
-    <!--            <ul class="carousel">-->
-    <!--                <li class="card" th:each="work : ${workExperience}">-->
-    <!--                    <div class="img"><img th:src="@{${work.assetUrl}}" th:alt="${work.altName}"-->
-    <!--                                          draggable="true"></div>-->
-    <!--                    <h2 th:text="${work.company}">Company Name</h2>-->
-    <!--                    <span th:text="${work.designation}">Designation</span>-->
-    <!--                </li>-->
-    <!--            </ul>-->
-    <!--            <i id="right" class="fa-solid fa-angle-right"></i>-->
-    <!--        </div>-->
-
     <img
             th:src="@{${arrow.assetUrl}}"
             th:alt="${arrow.altName}"
@@ -227,99 +220,99 @@
     />
 </section>
 
-<section id="skills">
-    <p class="section__text__p1">Explore My</p>
-    <h2 class="title">Skills</h2>
-    <div class="experience-details-container">
-        <div class="about-containers">
-            <div class="details-container">
-                <h2 class="experience-sub-title">Android Development</h2>
-                <div class="article-container">
-                    <article th:each="exp : ${android}">
-                        <img
-                                th:src="@{${checkmark}}"
-                                alt="Experience icon"
-                                class="icon"
-                        />
-                        <div>
-                            <h3 th:text="${exp.technology}">Technology</h3>
-                            <!--                            <p th:text="${exp.expLevel}">Experience</p>-->
-                        </div>
-                    </article>
-                </div>
-            </div>
-            <div class="details-container">
-                <h2 class="experience-sub-title">Java Development</h2>
-                <div class="article-container">
-                    <article th:each="exp : ${java}">
-                        <img
-                                th:src="@{${checkmark}}"
-                                alt="Experience icon"
-                                class="icon"
-                        />
-                        <div>
-                            <h3 th:text="${exp.technology}">Technology</h3>
-                            <!--                            <p th:text="${exp.expLevel}">Experience</p>-->
-                        </div>
-                    </article>
-                </div>
-            </div>
+<section id="skills" aria-labelledby="skills-title">
+    <div class="skills-atmosphere" aria-hidden="true"></div>
+    <header class="skills-heading" data-skills-reveal>
+        <p class="section__text__p1">Explore My</p>
+        <h2 class="title" id="skills-title">Skills</h2>
+        <div class="skills-underline" aria-hidden="true"></div>
+    </header>
+    <div class="skills-controls" hidden>
+        <div class="skills-overview" data-skills-reveal>
+            <div><strong data-skills-total>0</strong><span>Technical skills</span></div>
+            <div><strong data-skills-categories>0</strong><span>Skill categories</span></div>
         </div>
-
-        <div class="about-containers">
-            <div class="details-container">
-                <h2 class="experience-sub-title">Tools And Applications</h2>
-                <div class="article-container">
-                    <article th:each="exp : ${tools}">
-                        <img
-                                th:src="@{${checkmark}}"
-                                alt="Experience icon"
-                                class="icon"
-                        />
-                        <div>
-                            <h3 th:text="${exp.technology}">Technology</h3>
-                            <!--                            <p th:text="${exp.expLevel}">Experience</p>-->
-                        </div>
-                    </article>
-                </div>
+        <div class="skills-toolbar" data-skills-reveal>
+            <label class="skills-search"><span>Search skills</span><input type="search" placeholder="Search technologies…" autocomplete="off" aria-controls="skills-grid"/></label>
+            <div class="skills-filters" role="group" aria-label="Filter skill categories">
+                <button type="button" data-skill-filter="all" aria-pressed="true">All</button>
+                <button type="button" data-skill-filter="android" aria-pressed="false">Android</button>
+                <button type="button" data-skill-filter="java" aria-pressed="false">Java</button>
+                <button type="button" data-skill-filter="tools" aria-pressed="false">Tools</button>
+                <button type="button" data-skill-filter="database" aria-pressed="false">Databases</button>
+                <button type="button" data-skill-filter="others" aria-pressed="false">Others</button>
             </div>
-        </div>
-
-        <div class="about-containers">
-            <div class="details-container">
-                <h2 class="experience-sub-title">Databases</h2>
-                <div class="article-container">
-                    <article th:each="exp : ${database}">
-                        <img
-                                th:src="@{${checkmark}}"
-                                alt="Experience icon"
-                                class="icon"
-                        />
-                        <div>
-                            <h3 th:text="${exp.technology}">Technology</h3>
-                            <!--                            <p th:text="${exp.expLevel}">Experience</p>-->
-                        </div>
-                    </article>
-                </div>
-            </div>
-            <div class="details-container">
-                <h2 class="experience-sub-title">Others</h2>
-                <div class="article-container">
-                    <article th:each="exp : ${others}">
-                        <img
-                                th:src="@{${checkmark}}"
-                                alt="Experience icon"
-                                class="icon"
-                        />
-                        <div>
-                            <h3 th:text="${exp.technology}">Technology</h3>
-                            <!--                            <p th:text="${exp.expLevel}">Experience</p>-->
-                        </div>
-                    </article>
-                </div>
-            </div>
+            <p class="skills-results" role="status" aria-live="polite"></p>
         </div>
     </div>
+    <div class="skills-grid" id="skills-grid">
+        <section class="skill-card" data-skill-category="android" aria-labelledby="skill-android-title" data-skills-reveal>
+            <header class="skill-card-header">
+                <span class="skill-category-icon" data-category-icon="android" aria-hidden="true"></span>
+                <h3 id="skill-android-title">Android Development</h3>
+                <span class="skill-count" hidden></span>
+            </header>
+            <div class="skill-chips" role="list">
+                <div class="skill-chip" role="listitem" th:each="exp : ${android}">
+                    <span class="skill-icon" aria-hidden="true"></span>
+                    <span class="skill-name" th:text="${exp.technology}">Technology</span>
+                </div>
+            </div>
+        </section>
+        <section class="skill-card" data-skill-category="java" aria-labelledby="skill-java-title" data-skills-reveal>
+            <header class="skill-card-header">
+                <span class="skill-category-icon" data-category-icon="java" aria-hidden="true"></span>
+                <h3 id="skill-java-title">Java Development</h3>
+                <span class="skill-count" hidden></span>
+            </header>
+            <div class="skill-chips" role="list">
+                <div class="skill-chip" role="listitem" th:each="exp : ${java}">
+                    <span class="skill-icon" aria-hidden="true"></span>
+                    <span class="skill-name" th:text="${exp.technology}">Technology</span>
+                </div>
+            </div>
+        </section>
+        <section class="skill-card" data-skill-category="tools" aria-labelledby="skill-tools-title" data-skills-reveal>
+            <header class="skill-card-header">
+                <span class="skill-category-icon" data-category-icon="tools" aria-hidden="true"></span>
+                <h3 id="skill-tools-title">Tools And Applications</h3>
+                <span class="skill-count" hidden></span>
+            </header>
+            <div class="skill-chips" role="list">
+                <div class="skill-chip" role="listitem" th:each="exp : ${tools}">
+                    <span class="skill-icon" aria-hidden="true"></span>
+                    <span class="skill-name" th:text="${exp.technology}">Technology</span>
+                </div>
+            </div>
+        </section>
+        <section class="skill-card" data-skill-category="database" aria-labelledby="skill-database-title" data-skills-reveal>
+            <header class="skill-card-header">
+                <span class="skill-category-icon" data-category-icon="database" aria-hidden="true"></span>
+                <h3 id="skill-database-title">Databases</h3>
+                <span class="skill-count" hidden></span>
+            </header>
+            <div class="skill-chips" role="list">
+                <div class="skill-chip" role="listitem" th:each="exp : ${database}">
+                    <span class="skill-icon" aria-hidden="true"></span>
+                    <span class="skill-name" th:text="${exp.technology}">Technology</span>
+                </div>
+            </div>
+        </section>
+        <section class="skill-card" data-skill-category="others" aria-labelledby="skill-others-title" data-skills-reveal>
+            <header class="skill-card-header">
+                <span class="skill-category-icon" data-category-icon="others" aria-hidden="true"></span>
+                <h3 id="skill-others-title">Others</h3>
+                <span class="skill-count" hidden></span>
+            </header>
+            <div class="skill-chips" role="list">
+                <div class="skill-chip" role="listitem" th:each="exp : ${others}">
+                    <span class="skill-icon" aria-hidden="true"></span>
+                    <span class="skill-name" th:text="${exp.technology}">Technology</span>
+                </div>
+            </div>
+        </section>
+    </div>
+    <p class="skills-empty" hidden>No matching technologies found.</p>
     <img
             th:src="@{${arrow.assetUrl}}"
             th:alt="${arrow.altName}"
@@ -329,26 +322,40 @@
 </section>
 
 <section id="projects">
-    <p class="section__text__p1">See My</p>
-    <h2 class="title">Projects</h2>
-    <div class="experience-details-container">
-        <div class="about-containers">
-            <div class="details-container color-container" th:each="project : ${projects}">
-                <div class="article-container">
-                    <img
-                            th:src="@{${project.assetUrl}}"
-                            th:alt="${project.altName}"
-                            loading="lazy" decoding="async" class="project-img"
-                    />
-                </div>
-                <h2 class="experience-sub-title project-title" th:text="${project.projectName}">ProjectName</h2>
-                <div class="btn-container">
-                    <a th:href="${project.onGithubClickAction}" th:target="_blank" rel="noopener noreferrer" class="btn btn-color-2 project-btn">Github</a>
-                    <a th:href="${project.onLiveDemoClickAction}" th:target="_blank" rel="noopener noreferrer" class="btn btn-color-2 project-btn">Live Demo</a>
-                </div>
+    <div class="projects-atmosphere" aria-hidden="true"></div>
+    <header class="projects-heading">
+        <p class="section__text__p1">See My</p>
+        <h2 class="title">Projects</h2>
+        <div class="projects-underline" aria-hidden="true"></div>
+    </header>
+    <div class="projects-tools" hidden>
+        <p class="projects-count"><strong data-project-total>0</strong> Projects</p>
+        <label class="projects-search">Search projects<input type="search" placeholder="Search by name or technology…" autocomplete="off" /></label>
+        <div class="projects-filters" role="group" aria-label="Filter projects"></div>
+        <p class="projects-results" role="status" aria-live="polite"></p>
+    </div>
+    <div class="projects-grid">
+        <div class="project-card" th:each="project : ${projects}">
+            <div class="project-media">
+                <img th:src="@{${project.assetUrl}}" th:alt="${project.altName}" loading="lazy" decoding="async" class="project-img" />
+                <button class="project-expand" type="button" aria-label="View project image fullscreen" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button>
+            </div>
+            <h3 class="project-title" th:text="${project.projectName}">ProjectName</h3>
+            <div class="project-tech" aria-label="Technologies" hidden></div>
+            <div class="project-actions">
+                <a th:href="${project.onGithubClickAction}" th:target="_blank" rel="noopener noreferrer" class="project-action project-github"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82c.85 0 1.71.12 2.51.34 1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>Github</span><span class="project-arrow" aria-hidden="true">↗</span></a>
+                <a th:href="${project.onLiveDemoClickAction}" th:target="_blank" rel="noopener noreferrer" class="project-action project-live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 5h6v6m0-6-9 9m7-1v6H5V7h6"/></svg><span>Live Demo</span><span class="project-arrow" aria-hidden="true">↗</span></a>
             </div>
         </div>
     </div>
+    <p class="projects-empty" hidden>No matching projects. <button type="button">Reset filters</button></p>
+    <dialog class="project-lightbox" aria-label="Project image preview">
+        <div class="project-lightbox-content">
+            <button type="button" class="project-close" aria-label="Close image preview">×</button>
+            <img alt="" />
+            <p class="project-lightbox-caption"></p>
+        </div>
+    </dialog>
     <img
             th:src="@{${arrow.assetUrl}}"
             th:alt="${arrow.altName}"
@@ -358,30 +365,46 @@
 </section>
 
 <section id="certificates">
-    <p class="section__text__p1">See My</p>
-    <h2 class="title">Certificates And Trainings</h2>
-    <div class="experience-details-container">
-        <div class="about-containers">
-            <div class="details-container color-container" th:each="certificate : ${certificates}">
-                <div class="article-container">
-                    <img
-                            th:src="@{${certificate.assetUrl}}"
-                            th:alt="${certificate.altName}"
-                            loading="lazy" decoding="async" class="project-img"
-                    />
-                </div>
-                <h2 class="experience-sub-title project-title" th:text="${certificate.projectName}">ProjectName</h2>
-                <div class="btn-container">
-                    <a th:href="${certificate.onCredentialClickAction}" th:target="_blank" rel="noopener noreferrer" class="btn btn-color-2 project-btn">Show Credential</a>
-                    <!--                    <a th:href="${project.onLiveDemoClickAction}" th:target="_blank" rel="noopener noreferrer">-->
-                    <!--                        <button class="btn btn-color-2 project-btn">-->
-                    <!--                            Live Demo-->
-                    <!--                        </button>-->
-                    <!--                    </a>-->
-                </div>
-            </div>
-        </div>
+    <div class="certificates-atmosphere" aria-hidden="true"></div>
+    <div class="certificates-heading">
+        <p class="section__text__p1">See My</p>
+        <h2 class="title">Certificates And Trainings</h2>
+        <div class="certificates-underline" aria-hidden="true"></div>
     </div>
+    <div class="certificates-tools" hidden>
+        <div class="certificates-count"><strong data-cert-total>0</strong> Credentials</div>
+        <div class="certificates-count"><strong data-cert-providers>0</strong> Known providers</div>
+        <label class="certificates-search">Search certificates<input type="search" placeholder="Search certificates..." /></label>
+        <div class="certificates-filters" role="group" aria-label="Filter by credential provider"></div>
+        <p class="certificates-results" role="status"></p>
+    </div>
+    <div class="certificates-grid">
+        <article class="certificate-card" th:each="certificate : ${certificates}">
+            <div class="certificate-media">
+                <img th:src="@{${certificate.assetUrl}}" th:alt="${certificate.altName}" loading="lazy" decoding="async" class="certificate-img" />
+                <button class="certificate-expand" type="button" hidden aria-label="Preview certificate">⛶</button>
+            </div>
+            <div class="certificate-provider" hidden><svg class="certificate-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="m8 12-2 9 6-3 6 3-2-9"/></svg><span></span></div>
+            <h3 class="certificate-title" th:text="${certificate.projectName}">ProjectName</h3>
+            <div class="certificate-actions">
+                <button class="certificate-action certificate-preview" type="button" hidden>Preview</button>
+                <a class="certificate-action certificate-credential" th:href="${certificate.onCredentialClickAction}" th:target="_blank" rel="noopener noreferrer"><span>Show Credential</span><span class="certificate-arrow" aria-hidden="true">↗</span></a>
+            </div>
+        </article>
+    </div>
+    <div class="certificates-empty" hidden><p>No matching certificates.</p><button type="button">Reset filters</button></div>
+    <dialog class="certificate-dialog" aria-labelledby="certificate-dialog-title">
+        <div class="certificate-dialog-head"><h3 id="certificate-dialog-title"></h3><button type="button" data-cert-close aria-label="Close preview">×</button></div>
+        <div class="certificate-dialog-tools" role="group" aria-label="Image controls">
+            <button type="button" data-cert-prev aria-label="Previous certificate">←</button>
+            <button type="button" data-cert-minus aria-label="Zoom out">−</button>
+            <button type="button" data-cert-reset aria-label="Reset zoom">100%</button>
+            <button type="button" data-cert-plus aria-label="Zoom in">+</button>
+            <button type="button" data-cert-next aria-label="Next certificate">→</button>
+        </div>
+        <p class="certificate-dialog-status" role="status"></p>
+        <div class="certificate-image-scroll" tabindex="0" aria-label="Scrollable certificate image"><img alt="" /></div>
+    </dialog>
     <img
             th:src="@{${arrow.assetUrl}}"
             th:alt="${arrow.altName}"
@@ -392,47 +415,72 @@
 
 
 <section id="contact">
-    <p class="section__text__p1">Get in Touch</p>
-    <h2 class="title">Contact Me</h2>
-    <div class="contact-info-upper-container">
-        <div class="contact-info-container">
-            <img
-                    th:src="@{${email}}"
-                    alt="Email icon"
-                    class="icon contact-icon email-icon"
-            />
-            <!--            <p><a th:href="@{${mailtoemail}}" th:target="_blank" rel="noopener noreferrer" th:text="${myEmail}">email</a></p>-->
-            <p><a th:href="@{/contact}" th:target="_blank" rel="noopener noreferrer" th:text="${myEmail}">Click to mail me</a></p>
+    <div class="contact-atmosphere" aria-hidden="true"></div>
+    <header class="contact-heading" data-contact-reveal>
+        <p class="section__text__p1">Get in Touch</p>
+        <h2 class="title">Contact Me</h2>
+        <div class="contact-underline" aria-hidden="true"></div>
+    </header>
+    <div class="contact-grid">
+        <div class="contact-card contact-mail" data-contact-reveal>
+            <div class="contact-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg></div>
+            <h3>Email Me</h3>
+            <p class="contact-email-text" th:text="${myEmail}">Click to mail me</p>
+            <a class="contact-action contact-form-toggle" href="/contact" th:href="@{/contact}" aria-controls="inline-contact-panel"> <span class="contact-toggle-label">Send Email</span> <span class="contact-toggle-arrow" aria-hidden="true">↗</span></a>
+            <button class="contact-copy" type="button" hidden>Copy email address</button>
+            <p class="contact-copy-status" role="status" aria-live="polite"></p>
         </div>
-        <div class="contact-info-container">
-            <img
-                    th:src="@{/assets/linkedin.png}"
-                    alt="LinkedIn icon"
-                    class="icon contact-icon"
-            />
-            <p><a th:href="@{${linkedin}}" th:target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+        <div id="inline-contact-panel" class="contact-form-panel" aria-labelledby="inline-contact-title" hidden>
+            <div class="contact-form-header">
+                <div>
+                    <h3 id="inline-contact-title">Send a Message</h3>
+                    <p>Fill in your details and message below.</p>
+                </div>
+                <button type="button" class="contact-form-close" aria-label="Close contact form">×</button>
+            </div>
+            <form th:replace="~{contact :: messageForm}"></form>
         </div>
     </div>
 </section>
 </main>
-<footer>
-    <nav>
-        <div class="nav-links-container">
-            <ul class="nav-links">
+<footer class="portfolio-footer">
+    <div class="footer-divider" aria-hidden="true"></div>
+    <div class="footer-grid" data-contact-reveal>
+        <div class="footer-brand">
+            <h2 th:text="${myName}">Sangam Garg</h2>
+            <div class="footer-socials">
+                <a th:each="media : ${social}" th:href="@{${media.onClickAction}}" th:target="_blank" rel="noopener noreferrer" th:attr="data-tooltip=${media.altName},aria-label=${media.altName}">
+                    <img th:src="@{${media.assetUrl}}" th:alt="${media.altName}" loading="lazy"/>
+                </a>
+            </div>
+        </div>
+        <nav aria-label="Footer navigation" class="footer-navigation">
+            <h3>Quick Links</h3>
+            <ul>
                 <li><a th:href="@{./#about}">About</a></li>
                 <li><a th:href="@{./#experience}">Experience</a></li>
                 <li><a th:href="@{./#skills}">Skills</a></li>
                 <li><a th:href="@{./#projects}">Projects</a></li>
                 <li><a th:href="@{./#certificates}">Certifications</a></li>
             </ul>
-        </div>
-    </nav>
-    <p>Made with ❤️ By Sangam Garg</p>
-    <p>Built with Spring Boot, Java, Maven & Thymeleaf</p>
-
+        </nav>
+        <div class="footer-stack"><h3>Built with Spring Boot, Java, Maven &amp; Thymeleaf</h3><div class="footer-tech-list"><span class="footer-tech footer-tech-spring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3C16 8 5 3 4 13c-1 10 17 12 17-10ZM3 21c6-7 12-5 16-12"/></svg>Spring Boot</span><span class="footer-tech footer-tech-java"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12h10v4c0 5-10 5-10 0Zm10 1h2c3 0 2 4-2 4M5 22h16M12 9c-6-4 6-4 1-8"/></svg>Java</span><span class="footer-tech footer-tech-maven"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21 19 3c5 5-1 12-8 13l-3 4M11 16l5-7"/></svg>Maven</span><span class="footer-tech footer-tech-thyme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V3m0 8C3 11 3 4 3 4s9 0 9 7Zm0 6c9 0 9-7 9-7s-9 0-9 7Z"/></svg>Thymeleaf</span></div></div>
+    </div>
+    <div class="footer-bottom">
+        <p>Made with <span class="footer-heart">❤️</span> By Sangam Garg</p>
+        <p class="footer-copyright" hidden>© <span data-footer-year></span> <span th:text="${myName}">Sangam Garg</span></p>
+    </div>
 </footer>
 <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">◐</button>
-<button class="back-to-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
+<button class="back-to-top" type="button" aria-label="Back to top" title="Back to top"><svg class="footer-progress-ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="footer-ring-track" cx="24" cy="24" r="20"/><circle class="footer-ring-value" cx="24" cy="24" r="20" pathLength="100"/></svg><span class="footer-top-arrow" aria-hidden="true">↑</span></button>
 <script defer src="/js/script.js" th:src="@{/js/script.js}"></script>
+<script defer src="/js/profile-effects.js" th:src="@{/js/profile-effects.js}"></script>
+<script defer src="/js/about-effects.js" th:src="@{/js/about-effects.js}"></script>
+<script defer src="/js/banner-effects.js" th:src="@{/js/banner-effects.js}"></script>
+<script defer src="/js/experience-effects.js" th:src="@{/js/experience-effects.js}"></script>
+<script defer src="/js/skills-effects.js" th:src="@{/js/skills-effects.js}"></script>
+<script defer src="/js/projects-effects.js" th:src="@{/js/projects-effects.js}"></script>
+<script defer src="/js/certificates-effects.js" th:src="@{/js/certificates-effects.js}"></script>
+<script defer src="/js/contact-effects.js" th:src="@{/js/contact-effects.js}"></script>
 </body>
 </html>

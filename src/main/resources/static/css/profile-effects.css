@@ -1,0 +1,86 @@
+/* Profile-only enhancements. Loaded after revamp.css. */
+@property --profile-border-angle {
+  syntax: '<angle>'; initial-value: 0deg; inherits: false;
+}
+#profile { padding-bottom: clamp(96px, 10vw, 125px); }
+#profile::before {
+  inset: 0 calc(50% - 50vw);
+  background: radial-gradient(ellipse at right center, color-mix(in srgb, var(--accent) 16%, transparent), transparent 53%);
+}
+#profile .profile-atmosphere {
+  position: absolute; inset: 0 calc(50% - 50vw); z-index: -1;
+  overflow: hidden; pointer-events: none;
+  mask-image: linear-gradient(transparent, #000 14%, #000 76%, transparent);
+}
+#profile .profile-atmosphere::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 100% 32%, color-mix(in srgb, var(--accent) 19%, transparent), transparent 53%),
+              radial-gradient(ellipse at 78% 75%, #4589e41c, transparent 48%);
+  background-size: 100% 130%, 120% 100%;
+  animation: profile-aurora 14s ease-in-out infinite alternate;
+}
+#profile .profile-atmosphere::after {
+  content: ''; position: absolute; inset: 0;
+  background-image: linear-gradient(to right, color-mix(in srgb, var(--accent) 7%, transparent) 1px, transparent 1px),
+                    linear-gradient(to bottom, color-mix(in srgb, var(--accent) 7%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(90deg, transparent 5%, #0008 58%, #000);
+}
+@keyframes profile-aurora { to { background-position: 0 100%, 100% 0; } }
+#profile .section__pic-container {
+  --profile-rx: 0deg; --profile-ry: 0deg;
+  border: 1px solid transparent;
+  background: linear-gradient(145deg,var(--surface),var(--soft)) padding-box,
+    conic-gradient(from var(--profile-border-angle), var(--line), var(--accent), #559bdc, var(--line) 62%, var(--accent), var(--line)) border-box;
+  animation: profile-border-spin 8s linear infinite;
+  transform: perspective(1000px) rotateX(var(--profile-rx)) rotateY(var(--profile-ry));
+  transition: transform .28s var(--ease);
+  overflow: visible;
+}
+@keyframes profile-border-spin { to { --profile-border-angle: 360deg; } }
+#profile .profile-tech { position:absolute; inset:0; pointer-events:none; }
+#profile .tech-float {
+  position:absolute; display:flex; align-items:center; gap:7px; white-space:nowrap;
+  padding:8px 11px; border:1px solid var(--line); border-radius:13px;
+  background:color-mix(in srgb,var(--surface) 92%,transparent); box-shadow:0 8px 24px #0002;
+  color:var(--text); font-size:.72rem; font-weight:700;
+  animation: profile-float 4.6s ease-in-out infinite alternate;
+}
+#profile .tech-float svg { width:26px; height:26px; flex:none; }
+#profile .tech-java { top:7%; left:-27px; }
+#profile .tech-spring { top:23%; right:-26px; animation-delay:-1.4s; }
+#profile .tech-kotlin { bottom:17%; left:-24px; animation-delay:-2.6s; }
+#profile .tech-android { bottom:2%; right:-20px; animation-delay:-.8s; }
+@keyframes profile-float { to { translate: 0 -9px; } }
+#profile .profile-typing { color:var(--accent); font-size:clamp(.95rem,1.8vw,1.25rem); font-weight:650; min-height:3em; line-height:1.5; margin-bottom:8px; overflow-wrap:anywhere; }
+#profile .profile-typing[hidden] { display:none; }
+#profile .profile-caret { display:inline-block; width:2px; height:1em; margin-left:4px; vertical-align:-.12em; background:var(--accent); animation:profile-blink .85s step-end infinite; }
+@keyframes profile-blink { 50% { opacity:0; } }
+#profile .btn-container .btn { --mag-x:0px; --mag-y:0px; transform:translate(var(--mag-x),var(--mag-y)); transition:transform .2s var(--ease),box-shadow .25s,border-color .25s,background .25s; }
+#profile .btn-container .btn:hover { box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 20%,transparent); }
+#profile #socials-container a { position:relative; transition:transform .25s var(--ease),box-shadow .25s,border-color .25s; }
+#profile #socials-container a:is(:hover,:focus-visible) { transform:translateY(-5px) scale(1.08); box-shadow:0 6px 20px color-mix(in srgb,var(--accent) 20%,transparent); }
+#profile #socials-container a[data-tooltip]::after {
+  content:attr(data-tooltip); position:absolute; bottom:calc(100% + 9px); left:50%;
+  transform:translate(-50%,4px); opacity:0; pointer-events:none; white-space:nowrap;
+  background:var(--surface); color:var(--text); border:1px solid var(--line); padding:5px 9px; border-radius:8px;
+  font-size:.72rem; z-index:5; transition:opacity .2s,transform .2s;
+}
+#profile #socials-container a[data-tooltip]:is(:hover,:focus-visible)::after { opacity:1; transform:translate(-50%,0); }
+#profile .profile-scroll { position:absolute; bottom:15px; left:50%; translate:-50% 0; display:flex; align-items:center; flex-direction:column; gap:4px; color:var(--muted); font-size:.66rem; text-transform:uppercase; letter-spacing:.15em; white-space:nowrap; }
+#profile .profile-scroll:hover { color:var(--accent); }
+#profile .profile-scroll-mouse { position:relative; width:20px; height:30px; border:1.5px solid currentColor; border-radius:13px; }
+#profile .profile-scroll-mouse::after { content:''; position:absolute; top:5px; left:50%; width:3px; height:6px; border-radius:5px; background:currentColor; translate:-50% 0; animation:profile-scroll-dot 1.8s infinite; }
+@keyframes profile-scroll-dot { 0% { transform:translateY(0); opacity:1; } 90%,100% { transform:translateY(11px); opacity:0; } }
+#profile .section__text > * { animation:profile-enter .7s var(--ease) both; }
+#profile .section__text > :nth-child(2) { animation-delay:.09s; }
+#profile .section__text > :nth-child(3) { animation-delay:.18s; }
+#profile .section__text > :nth-child(4) { animation-delay:.27s; }
+#profile .section__text > :nth-child(5) { animation-delay:.36s; }
+#profile .section__text > :nth-child(6) { animation-delay:.45s; }
+#profile .section__pic-container > img { animation:profile-enter .85s .15s var(--ease) both; }
+@keyframes profile-enter { from { opacity:0; translate:0 16px; } to { opacity:1; translate:0 0; } }
+#profile.profile-offscreen .profile-atmosphere::before, #profile.profile-offscreen .section__pic-container, #profile.profile-offscreen .tech-float, #profile.profile-offscreen .profile-caret, #profile.profile-offscreen .profile-scroll-mouse::after { animation-play-state:paused; }
+@media (max-width:850px) { #profile .tech-float { padding:6px; } #profile .tech-float > span { display:none; } #profile .tech-float svg { width:23px; height:23px; } #profile .tech-java,#profile .tech-kotlin { left:-12px; } #profile .tech-spring,#profile .tech-android { right:-12px; } }
+@media (max-width:600px) { #profile { padding-bottom:100px; } #profile .profile-typing { min-height:3em; } }
+@media (prefers-reduced-motion:reduce) { #profile *, #profile *::before, #profile *::after { animation:none!important; transition:none!important; } #profile .section__pic-container,#profile .btn-container .btn { transform:none!important; } #profile .profile-typing { display:none; } }

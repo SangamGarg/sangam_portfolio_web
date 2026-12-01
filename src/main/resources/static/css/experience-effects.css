@@ -1,0 +1,445 @@
+/* Career V2 — isolated from other sections; existing theme tokens. */
+@property --career-angle {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+}
+
+#experience {
+    isolation: isolate;
+}
+
+#experience .career-atmosphere {
+    position: absolute;
+    inset: 0 calc(50% - 50vw);
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse at left center, color-mix(in srgb, var(--accent) 12%, transparent), transparent 60%);
+}
+
+#experience .career-atmosphere::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, color-mix(in srgb, var(--accent) 25%, transparent) 1px, transparent 1.5px) 0 0/22px 22px;
+    mask-image: radial-gradient(ellipse at left center, #000, transparent 60%);
+    opacity: .55;
+}
+
+#experience .career-heading {
+    margin-bottom: 36px;
+}
+
+#experience .career-heading .title {
+    font-size: clamp(2.2rem, 4.7vw, 4rem);
+    margin: 8px 0 14px;
+}
+
+#experience .career-heading .title span {
+    color: var(--accent);
+}
+
+#experience .career-underline {
+    height: 3px;
+    width: 110px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    transform-origin: left;
+}
+
+#experience .career-timeline {
+    position: relative;
+    padding-left: clamp(22px, 4vw, 54px);
+    display: grid;
+    gap: 24px;
+}
+
+#experience .career-track {
+    position: absolute;
+    top: 27px;
+    bottom: 27px;
+    left: 7px;
+    width: 2px;
+    background: var(--line);
+    border-radius: 9px;
+}
+
+#experience .career-progress {
+    height: 100%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+    transform: scaleY(var(--career-progress, 1));
+    transform-origin: top;
+}
+
+#experience .career-entry {
+    position: relative;
+    min-width: 0;
+}
+
+#experience .career-node {
+    position: absolute;
+    top: 27px;
+    left: calc(-1 * clamp(22px, 4vw, 54px) + 1px);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid var(--bg);
+    box-shadow: 0 0 0 2px var(--line);
+}
+
+#experience .career-entry.career-lit .career-node {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 40%, transparent), 0 0 18px var(--accent);
+}
+
+#experience .career-card {
+    position: relative;
+    isolation: isolate;
+    min-width: 0;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    padding: clamp(18px, 3vw, 36px);
+    border: 1px solid transparent;
+    border-radius: 24px;
+    background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(var(--line), var(--line)) border-box;
+    box-shadow: var(--shadow);
+    transition: transform .3s var(--ease), box-shadow .3s;
+}
+
+#experience .career-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity .3s;
+}
+
+#experience .career-company {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 3vw, 28px);
+}
+
+#experience .career-logo {
+    flex: 0 0 auto;
+    width: clamp(80px, 12vw, 145px);
+    min-height: 76px;
+    display: grid;
+    place-items: center;
+    padding: 12px;
+    background: white;
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+#experience .career-logo img {
+    width: 100%;
+    height: 76px;
+    object-fit: contain;
+    transition: transform .35s var(--ease);
+}
+
+#experience .career-company-text {
+    min-width: 0;
+}
+
+#experience .career-company h3 {
+    color: var(--text);
+    font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+    margin-bottom: 7px;
+}
+
+#experience .career-designation {
+    color: var(--accent);
+    font-weight: 650;
+}
+
+#experience .career-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+    margin-top: 16px;
+}
+
+#experience .career-date, #experience .career-duration, #experience .career-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--soft);
+    font-size: .8rem;
+    color: var(--muted);
+}
+
+#experience .career-status {
+    color: #087647;
+    background: #12a66a12;
+    border-color: #12a66a40;
+}
+
+:root[data-theme=dark] #experience .career-status {
+    color: #86efac;
+}
+
+#experience .career-status::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: career-pulse 2.4s ease-out infinite;
+    animation-play-state: paused;
+}
+
+#experience .career-metrics {
+    display: grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 22px 0;
+}
+
+#experience .career-metric {
+    padding: clamp(12px, 2vw, 20px);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--accent) 5%, var(--surface));
+    transition: border-color .2s, background .2s;
+}
+
+#experience .career-metric:hover {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+}
+
+#experience .career-number {
+    display: block;
+    font-weight: 800;
+    font-size: clamp(1.65rem, 3vw, 2.5rem);
+    line-height: 1.2;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+}
+
+#experience .career-metric-label {
+    display: block;
+    color: var(--muted);
+    font-size: .84rem;
+    line-height: 1.5;
+    margin-top: 6px;
+}
+
+#experience .career-description {
+    margin-top: 20px;
+    white-space: pre-wrap;
+}
+
+#experience .career-bullets {
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--muted);
+}
+
+#experience .career-bullets li {
+    position: relative;
+    padding-left: 23px;
+    margin: 0 0 12px;
+    white-space: pre-wrap;
+}
+
+#experience .career-bullets li::before {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    left: 3px;
+    top: .66em;
+    background: var(--accent);
+    border-radius: 2px;
+    transform: rotate(45deg);
+    transition: transform .25s;
+}
+
+#experience .career-bullets li:hover::before {
+    transform: rotate(135deg) scale(1.2);
+}
+
+#experience .career-bullets strong {
+    color: var(--accent);
+    font-weight: 650;
+}
+
+#experience .career-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding-top: 18px;
+    margin-top: 18px;
+    border-top: 1px solid var(--line);
+}
+
+#experience .career-chip {
+    padding: 5px 11px;
+    border: 1px solid var(--line);
+    background: var(--soft);
+    color: var(--accent);
+    border-radius: 8px;
+    font-size: .78rem;
+    font-weight: 600;
+}
+
+#experience [hidden] {
+    display: none !important;
+}
+
+/* The existing global reveal targets .title, so leave it visible; this section owns its reveal. */
+#experience .title.reveal-pending {
+    opacity: 1;
+    transform: none;
+}
+
+#experience .career-wait {
+    opacity: 0;
+    translate: 0 20px;
+}
+
+#experience .career-shown {
+    opacity: 1;
+    translate: 0 0;
+    transition: opacity .65s var(--ease), translate .65s var(--ease);
+    transition-delay: var(--career-delay, 0ms);
+}
+
+#experience .career-shown .career-underline {
+    animation: career-underline .85s var(--ease) both;
+}
+
+#experience .career-shown .career-bullets li::before {
+    animation: career-bullet .5s var(--ease) both;
+    animation-delay: calc(var(--career-i, 0) * 90ms);
+}
+
+#experience.career-active .career-status::before {
+    animation-play-state: running;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    #experience .career-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 38px color-mix(in srgb, var(--accent) 13%, transparent);
+        background: linear-gradient(var(--surface), var(--surface)) padding-box, conic-gradient(from var(--career-angle), var(--line), var(--accent), #6cb4e8, var(--line)) border-box;
+        animation: career-border 7s linear infinite paused;
+    }
+
+    #experience.career-active .career-card:hover {
+        animation-play-state: running;
+    }
+
+    #experience .career-card:hover::before {
+        opacity: 1;
+    }
+
+    #experience .career-logo:hover img {
+        transform: scale(1.08);
+    }
+}
+
+@keyframes career-border {
+    to {
+        --career-angle: 360deg;
+    }
+}
+
+@keyframes career-pulse {
+    0% {
+        box-shadow: 0 0 0 0 currentColor;
+    }
+    80%, 100% {
+        box-shadow: 0 0 0 7px transparent;
+    }
+}
+
+@keyframes career-underline {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes career-bullet {
+    from {
+        opacity: 0;
+        transform: rotate(0) scale(.2);
+    }
+    to {
+        opacity: 1;
+        transform: rotate(45deg) scale(1);
+    }
+}
+
+@media (max-width: 600px) {
+    #experience .career-company {
+        align-items: flex-start;
+    }
+
+    #experience .career-logo {
+        width: 76px;
+        min-height: 58px;
+        padding: 8px;
+    }
+
+    #experience .career-logo img {
+        height: 48px;
+    }
+
+    #experience .career-metrics {
+        grid-template-columns:1fr;
+        gap: 8px;
+    }
+
+    #experience .career-metric {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    #experience .career-metric-label {
+        margin-top: 0;
+    }
+
+    #experience .career-number {
+        min-width: 74px;
+    }
+
+    #experience .career-card {
+        border-radius: 17px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #experience *, #experience *::before, #experience *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    #experience .career-wait {
+        opacity: 1;
+        translate: none;
+    }
+
+    #experience .career-progress {
+        transform: none;
+    }
+
+    #experience .career-card:hover, #experience .career-logo:hover img {
+        transform: none;
+    }
+}

@@ -13,7 +13,7 @@
         <div class="email-form">
             <h1>Contact Me</h1>
             <p><a th:href="@{${mailToEmail}}" th:target="_blank" rel="noopener noreferrer" th:text="${myEmail}">email</a></p>
-            <form th:action="@{/send-email}" method="post">
+            <form th:fragment="messageForm" th:action="@{/send-email}" method="post">
                 <label>Your Name<input type="text" name="name" aria-label="Your Name" placeholder="Your Name" required></label>
                 <label>Your Email<input type="email" name="email" aria-label="Your Email" placeholder="Your Email" required></label>
                 <label>Subject<input type="text" name="subject" aria-label="Subject" placeholder="Subject" required></label>

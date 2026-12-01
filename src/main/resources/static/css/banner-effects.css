@@ -1,0 +1,46 @@
+/* Banners V2 — all visual rules scoped to the existing #portfolio section. */
+@property --banner-angle { syntax:'<angle>'; initial-value:0deg; inherits:false; }
+#portfolio { isolation:isolate; }
+#portfolio .banner-atmosphere { position:absolute; inset:0 calc(50% - 50vw); z-index:-1; pointer-events:none; background:radial-gradient(ellipse at right center,color-mix(in srgb,var(--accent) 12%,transparent),transparent 58%); }
+#portfolio .banner-atmosphere::after { content:''; position:absolute; inset:0; background-image:linear-gradient(to right,color-mix(in srgb,var(--accent) 12%,transparent) 1px,transparent 1px),linear-gradient(to bottom,color-mix(in srgb,var(--accent) 12%,transparent) 1px,transparent 1px); background-size:42px 42px; mask-image:radial-gradient(ellipse at right center,black,transparent 65%); opacity:.55; }
+#portfolio .banner-heading { margin-bottom:32px; }
+#portfolio .banner-heading .title { margin:8px 0 14px; }
+#portfolio .banner-underline { width:100px; height:3px; border-radius:99px; background:linear-gradient(90deg,var(--accent),transparent); transform-origin:left; }
+#portfolio .banner-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(16px,2.4vw,28px); }
+#portfolio .banner-shell { min-width:0; perspective:1000px; }
+#portfolio .banner-card { --brand:#34d399; --brand-ink:#073626; --bx:50%; --by:50%; --rx:0deg; --ry:0deg; --lift:0px; display:flex; flex-direction:column; gap:18px; height:100%; padding:clamp(18px,2.5vw,30px); position:relative; isolation:isolate; border:1px solid transparent; border-radius:var(--radius); color:var(--text); background:linear-gradient(var(--surface),var(--surface)) padding-box,conic-gradient(from var(--banner-angle),var(--line),var(--brand),var(--line) 50%,var(--line)) border-box; box-shadow:var(--shadow); transform:translateY(var(--lift)) rotateX(var(--rx)) rotateY(var(--ry)); transition:transform .25s var(--ease),box-shadow .25s; animation:banner-border 9s linear infinite; animation-play-state:paused; }
+#portfolio .banner-coffee { --brand:#facc15; --brand-ink:#342700; }
+#portfolio .banner-card::before { content:''; position:absolute; inset:0; border-radius:inherit; z-index:-1; pointer-events:none; background:radial-gradient(ellipse at top right,color-mix(in srgb,var(--brand) 11%,transparent),transparent 65%),radial-gradient(circle at var(--bx) var(--by),color-mix(in srgb,var(--brand) 13%,transparent),transparent 55%); }
+#portfolio .banner-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+#portfolio .banner-brand-icon { display:grid; place-items:center; width:54px; height:54px; flex:none; border-radius:15px; color:var(--brand); background:color-mix(in srgb,var(--brand) 13%,var(--surface)); border:1px solid color-mix(in srgb,var(--brand) 40%,var(--line)); }
+#portfolio .banner-brand-icon svg { width:29px; height:32px; overflow:visible; }
+#portfolio .banner-play .banner-brand-icon svg { animation:banner-play-float 3s ease-in-out infinite; animation-play-state:paused; }
+#portfolio .banner-steam { animation:banner-steam 2s ease-in-out infinite; animation-play-state:paused; }
+#portfolio .banner-tag { font-size:.7rem; letter-spacing:.1em; font-weight:750; color:var(--text); background:color-mix(in srgb,var(--brand) 12%,var(--surface)); padding:6px 10px; border-radius:99px; }
+#portfolio .banner-media { display:grid; place-items:center; position:relative; overflow:hidden; border:1px solid var(--line); border-radius:14px; padding:12px; background:var(--soft); }
+#portfolio .banner-media .poc_banner { display:block; width:100%; height:clamp(85px,12vw,140px); object-fit:contain; }
+#portfolio .banner-media::after { content:''; position:absolute; inset:0; pointer-events:none; background:linear-gradient(115deg,transparent 38%,#ffffff35 50%,transparent 62%); transform:translateX(-120%); }
+#portfolio .banner-card h3 { font-size:clamp(1.05rem,1.7vw,1.35rem); margin:0; line-height:1.35; }
+#portfolio .banner-cta { --mx:0px; --my:0px; display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:auto; min-height:46px; padding:11px 16px; border-radius:11px; background:var(--brand); color:var(--brand-ink); font-size:.9rem; font-weight:750; translate:var(--mx) var(--my); transition:translate .2s,filter .2s; }
+#portfolio .banner-cta svg { width:20px; height:20px; flex:none; transition:transform .25s; }
+#portfolio .banner-sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+#portfolio .banner-card:focus-visible { outline:3px solid var(--accent); outline-offset:5px; }
+#portfolio .banner-card:focus-visible .banner-cta svg { transform:translate(3px,-3px); }
+#portfolio .reveal-pending { opacity:1; transform:none; }
+#portfolio .banner-wait { opacity:0; translate:0 20px; }
+#portfolio .banner-shown { opacity:1; translate:0 0; transition:opacity .65s var(--ease),translate .65s var(--ease); transition-delay:var(--banner-delay,0ms); }
+#portfolio .banner-wait .banner-underline { transform:scaleX(0); }
+#portfolio .banner-shown .banner-underline { transform:scaleX(1); transition:transform .85s var(--ease); }
+#portfolio.banner-active .banner-card,#portfolio.banner-active .banner-brand-icon svg,#portfolio.banner-active .banner-steam { animation-play-state:running; }
+@media(hover:hover) and (pointer:fine) {
+ #portfolio .banner-card:hover { --lift:-4px; color:var(--text); box-shadow:0 16px 40px color-mix(in srgb,var(--brand) 18%,transparent); }
+ #portfolio .banner-card:hover .banner-media::after { animation:banner-shine .85s ease-out both; }
+ #portfolio .banner-card:hover .banner-cta svg { transform:translate(3px,-3px); }
+ #portfolio .banner-card:hover .banner-cta { filter:brightness(1.04); }
+}
+@keyframes banner-border { to { --banner-angle:360deg; } }
+@keyframes banner-play-float { 50% { transform:translateY(-3px) scale(1.06); } }
+@keyframes banner-steam { 0% { opacity:.3; transform:translateY(2px); } 50% { opacity:1; } 100% { opacity:0; transform:translateY(-4px); } }
+@keyframes banner-shine { to { transform:translateX(120%); } }
+@media(max-width:650px) { #portfolio .banner-grid { grid-template-columns:1fr; } #portfolio .banner-heading { margin-bottom:24px; } #portfolio .banner-media .poc_banner { height:110px; } }
+@media(prefers-reduced-motion:reduce) { #portfolio .banner-card,#portfolio .banner-cta { transform:none!important; translate:none!important; } #portfolio .banner-wait,#portfolio .banner-shown { opacity:1; translate:none; } #portfolio .banner-wait .banner-underline { transform:none; } #portfolio .banner-card:hover .banner-media::after { animation:none; } }
