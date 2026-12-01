@@ -3,72 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <title>Success</title>
-    <style>
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #b3ffb3, #66cc66);
-            margin: 0;
-            padding: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-        }
-
-        .container {
-            text-align: center;
-            background: #fff;
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-            max-width: 400px;
-            width: 100%;
-        }
-
-        h1 {
-            color: #4CAF50;
-            margin-bottom: 20px;
-            font-size: 36px;
-            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
-        }
-
-        p {
-            color: #555;
-            font-size: 18px;
-            margin-bottom: 30px;
-        }
-
-        a {
-            color: #fff;
-            background-color: #007bff;
-            border: 1px solid #007bff;
-            padding: 12px 24px;
-            text-decoration: none;
-            border-radius: 8px;
-            transition: background-color 0.3s, transform 0.3s;
-            display: inline-block;
-        }
-
-        a:hover {
-            background-color: #0056b3;
-            transform: scale(1.05);
-        }
-
-        .success-icon {
-            font-size: 100px;
-            color: #4CAF50;
-            margin-bottom: 20px;
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/contact.css}" href="/css/contact.css">
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } catch (e) {}</script>
 </head>
 <body>
-<div class="container">
+<main class="content"><div class="box error-card success-card">
     <div class="error-icon">
         &#10004; <!-- This is the Unicode for the warning sign icon -->
     </div>
     <h3 th:text="${success}">Email sent successfully!</h3>
     <p th:text="${successEmail}">I have received your email.</p>
     <a href="#" onclick="history.back();">Go back</a>
-</div>
+</div></main>
 </body>
 </html>

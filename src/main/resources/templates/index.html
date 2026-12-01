@@ -5,13 +5,9 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>Sangam's Portfolio</title>
-    <link rel="stylesheet" th:href="@{/css/style.css}"/>
-    <link rel="stylesheet" th:href="@{/css/mediaqueries.css}"/>
-    <link rel="stylesheet" th:href="@{/css/revamp.css}"/>
+    <meta name="description" content="Sangam Garg — software engineer, Java and mobile application developer. Explore experience, skills, projects and certifications."/>
+    <link rel="stylesheet" href="/css/revamp.css" th:href="@{/css/revamp.css}"/>
     <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } catch (e) {}</script>
-
-    <!-- Fontawesome Link for Icons -->
-    <link rel="stylesheet" th:href="@{https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css}">
 
 </head>
 <body>
@@ -21,29 +17,29 @@
     <div class="logo">Sangam Garg</div>
     <div>
         <ul class="nav-links">
-            <li><a th:href="@{#about}">About</a></li>
-            <li><a th:href="@{#experience}">Experience</a></li>
-            <li><a th:href="@{#skills}">Skills</a></li>
-            <li><a th:href="@{#projects}">Projects</a></li>
-            <li><a th:href="@{#certificates}">Certifications</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#certificates">Certifications</a></li>
         </ul>
     </div>
 </nav>
 <nav id="hamburger-nav">
     <div class="logo">Sangam Garg</div>
     <div class="hamburger-menu">
-        <button class="hamburger-icon" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-menu" th:onclick="toggleMenu()">
+        <button class="hamburger-icon" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMenu()">
             <span></span>
             <span></span>
             <span></span>
         </button>
-        <div class="menu-links" id="mobile-menu">
-            <li><a th:href="@{#about}" th:onclick="toggleMenu()">About</a></li>
-            <li><a th:href="@{#experience}" th:onclick="toggleMenu()">Experience</a></li>
-            <li><a th:href="@{#skills}" th:onclick="toggleMenu()">Skills</a></li>
-            <li><a th:href="@{#projects}" th:onclick="toggleMenu()">Projects</a></li>
-            <li><a th:href="@{#certificates}" th:onclick="toggleMenu()">Certifications</a></li>
-        </div>
+        <ul class="menu-links" id="mobile-menu">
+            <li><a href="#about" onclick="toggleMenu()">About</a></li>
+            <li><a href="#experience" onclick="toggleMenu()">Experience</a></li>
+            <li><a href="#skills" onclick="toggleMenu()">Skills</a></li>
+            <li><a href="#projects" onclick="toggleMenu()">Projects</a></li>
+            <li><a href="#certificates" onclick="toggleMenu()">Certifications</a></li>
+        </ul>
     </div>
 </nav>
 <main>
@@ -57,28 +53,22 @@
         <h4 th:text="${workingAs}">Working At</h4>
         <div class="animated-text">
             <ul class="sec-texts">
-                <li th:each="title : ${titles}"><span th:utext="${title}">Title</span></li>
+                <li th:each="title : ${titles}"><span th:text="${title}">Title</span></li>
             </ul>
         </div>
 
 
         <div class="btn-container">
-            <a th:href="@{${resumegoogle}}" th:target="_blank">
-                <button class="btn btn-color-2">
-                    See My Resume
-                </button>
-            </a>
+            <a th:href="@{${resumegoogle}}" th:target="_blank" rel="noopener noreferrer" class="btn btn-color-2">See My Resume</a>
             <!--            <a href="/file/sangam-resume.pdf" download>-->
             <!--                <button class="btn btn-color-2">-->
             <!--                    Download Resume-->
             <!--                </button>-->
             <!--            </a>-->
-            <button class="btn btn-color-1" th:onclick="@{location.href='./#contact'}">
-                Contact Info
-            </button>
+            <a class="btn btn-color-1" href="#contact">Contact Info</a>
         </div>
         <div id="socials-container">
-            <a th:each="media : ${social}" th:href="@{${media.onClickAction}}" th:target="_blank">
+            <a th:each="media : ${social}" th:href="@{${media.onClickAction}}" th:target="_blank" rel="noopener noreferrer">
                 <img
                         th:src="@{${media.assetUrl}}"
                         th:alt="${media.altName}"
@@ -91,13 +81,13 @@
 
 <section id="about">
     <p class="section__text__p1">Get To Know More</p>
-    <h1 class="title">About Me</h1>
+    <h2 class="title">About Me</h2>
     <div class="section-container">
         <div class="section__pic-container">
             <img
                     th:src="@{${aboutpic}}"
                     th:alt="${myName}"
-                    class="about-pic"
+                    loading="lazy" decoding="async" class="about-pic"
             />
         </div>
         <div class="about-details-container">
@@ -152,21 +142,21 @@
 </section>
 <section id="portfolio">
     <p class="section__text__p1">Check out these</p>
-    <h1 class="title">Banners</h1>
+    <h2 class="title">Banners</h2>
     <div class="experience-details-container">
         <div class="about-containers">
             <div class="details-container">
                 <div class="article-container">
-                    <a th:href="@{${portfolio}}" th:target="_blank" class="banner-link">
-                        <img class="poc_banner" th:src="@{${banner}}" alt="Get My Portfolio Application"/>
+                    <a th:href="@{${portfolio}}" th:target="_blank" rel="noopener noreferrer" class="banner-link">
+                        <img loading="lazy" decoding="async" class="poc_banner" th:src="@{${banner}}" alt="Get My Portfolio Application"/>
                     </a>
                     <h3>Check out my portfolio application</h3>
                 </div>
             </div>
             <div class="details-container">
                 <div class="article-container">
-                    <a th:href="@{${coffee}}" th:target="_blank" class="banner-link">
-                        <img class="poc_banner" th:src="@{${coffeeAsset}}" alt="Buy Me A Coffee"/>
+                    <a th:href="@{${coffee}}" th:target="_blank" rel="noopener noreferrer" class="banner-link">
+                        <img loading="lazy" decoding="async" class="poc_banner" th:src="@{${coffeeAsset}}" alt="Buy Me A Coffee"/>
                     </a>
                     <h3>Support Me</h3>
                 </div>
@@ -177,13 +167,13 @@
     <!--    <div class="youtube-wrapper">-->
     <!--        <div class="details-container">-->
     <!--            &lt;!&ndash; First Banner &ndash;&gt;-->
-    <!--            <a th:href="@{${portfolio}}" th:target="_blank" class="banner-link">-->
-    <!--                <img class="poc_banner" th:src="@{${banner}}" alt="Get My Portfolio Application"/>-->
+    <!--            <a th:href="@{${portfolio}}" th:target="_blank" rel="noopener noreferrer" class="banner-link">-->
+    <!--                <img loading="lazy" decoding="async" class="poc_banner" th:src="@{${banner}}" alt="Get My Portfolio Application"/>-->
     <!--            </a>-->
 
     <!--            &lt;!&ndash; Second Banner &ndash;&gt;-->
-    <!--            <a th:href="@{${coffee}}" th:target="_blank" class="banner-link">-->
-    <!--                <img class="poc_banner" th:src="@{${coffeeAsset}}" alt="Buy Me A Coffee"/>-->
+    <!--            <a th:href="@{${coffee}}" th:target="_blank" rel="noopener noreferrer" class="banner-link">-->
+    <!--                <img loading="lazy" decoding="async" class="poc_banner" th:src="@{${coffeeAsset}}" alt="Buy Me A Coffee"/>-->
     <!--            </a>-->
     <!--        </div>-->
     <!--    </div>-->
@@ -197,7 +187,7 @@
 </section>
 <section id="experience">
     <p class="section__text__p1">Work</p>
-    <h1 class="title">Experience</h1>
+    <h2 class="title">Experience</h2>
 
 
     <div class="experience-details-container">
@@ -239,7 +229,7 @@
 
 <section id="skills">
     <p class="section__text__p1">Explore My</p>
-    <h1 class="title">Skills</h1>
+    <h2 class="title">Skills</h2>
     <div class="experience-details-container">
         <div class="about-containers">
             <div class="details-container">
@@ -340,7 +330,7 @@
 
 <section id="projects">
     <p class="section__text__p1">See My</p>
-    <h1 class="title">Projects</h1>
+    <h2 class="title">Projects</h2>
     <div class="experience-details-container">
         <div class="about-containers">
             <div class="details-container color-container" th:each="project : ${projects}">
@@ -348,21 +338,13 @@
                     <img
                             th:src="@{${project.assetUrl}}"
                             th:alt="${project.altName}"
-                            class="project-img"
+                            loading="lazy" decoding="async" class="project-img"
                     />
                 </div>
                 <h2 class="experience-sub-title project-title" th:text="${project.projectName}">ProjectName</h2>
                 <div class="btn-container">
-                    <a th:href="${project.onGithubClickAction}" th:target="_blank">
-                        <button class="btn btn-color-2 project-btn">
-                            Github
-                        </button>
-                    </a>
-                    <a th:href="${project.onLiveDemoClickAction}" th:target="_blank">
-                        <button class="btn btn-color-2 project-btn">
-                            Live Demo
-                        </button>
-                    </a>
+                    <a th:href="${project.onGithubClickAction}" th:target="_blank" rel="noopener noreferrer" class="btn btn-color-2 project-btn">Github</a>
+                    <a th:href="${project.onLiveDemoClickAction}" th:target="_blank" rel="noopener noreferrer" class="btn btn-color-2 project-btn">Live Demo</a>
                 </div>
             </div>
         </div>
@@ -377,7 +359,7 @@
 
 <section id="certificates">
     <p class="section__text__p1">See My</p>
-    <h1 class="title">Certificates And Trainings</h1>
+    <h2 class="title">Certificates And Trainings</h2>
     <div class="experience-details-container">
         <div class="about-containers">
             <div class="details-container color-container" th:each="certificate : ${certificates}">
@@ -385,17 +367,13 @@
                     <img
                             th:src="@{${certificate.assetUrl}}"
                             th:alt="${certificate.altName}"
-                            class="project-img"
+                            loading="lazy" decoding="async" class="project-img"
                     />
                 </div>
                 <h2 class="experience-sub-title project-title" th:text="${certificate.projectName}">ProjectName</h2>
                 <div class="btn-container">
-                    <a th:href="${certificate.onCredentialClickAction}" th:target="_blank">
-                        <button class="btn btn-color-2 project-btn">
-                            Show Credential
-                        </button>
-                    </a>
-                    <!--                    <a th:href="${project.onLiveDemoClickAction}" th:target="_blank">-->
+                    <a th:href="${certificate.onCredentialClickAction}" th:target="_blank" rel="noopener noreferrer" class="btn btn-color-2 project-btn">Show Credential</a>
+                    <!--                    <a th:href="${project.onLiveDemoClickAction}" th:target="_blank" rel="noopener noreferrer">-->
                     <!--                        <button class="btn btn-color-2 project-btn">-->
                     <!--                            Live Demo-->
                     <!--                        </button>-->
@@ -415,7 +393,7 @@
 
 <section id="contact">
     <p class="section__text__p1">Get in Touch</p>
-    <h1 class="title">Contact Me</h1>
+    <h2 class="title">Contact Me</h2>
     <div class="contact-info-upper-container">
         <div class="contact-info-container">
             <img
@@ -423,8 +401,8 @@
                     alt="Email icon"
                     class="icon contact-icon email-icon"
             />
-            <!--            <p><a th:href="@{${mailtoemail}}" th:target="_blank" th:text="${myEmail}">email</a></p>-->
-            <p><a th:href="@{/contact}" th:target="_blank" th:text="${myEmail}">Click to mail me</a></p>
+            <!--            <p><a th:href="@{${mailtoemail}}" th:target="_blank" rel="noopener noreferrer" th:text="${myEmail}">email</a></p>-->
+            <p><a th:href="@{/contact}" th:target="_blank" rel="noopener noreferrer" th:text="${myEmail}">Click to mail me</a></p>
         </div>
         <div class="contact-info-container">
             <img
@@ -432,7 +410,7 @@
                     alt="LinkedIn icon"
                     class="icon contact-icon"
             />
-            <p><a th:href="@{${linkedin}}" th:target="_blank">LinkedIn</a></p>
+            <p><a th:href="@{${linkedin}}" th:target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
         </div>
     </div>
 </section>
@@ -453,8 +431,8 @@
     <p>Built with Spring Boot, Java, Maven & Thymeleaf</p>
 
 </footer>
-<button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">?</button>
-<button class="back-to-top" type="button" aria-label="Back to top" title="Back to top">?</button>
-<script type="text/javascript" th:src="@{/js/script.js}"></script>
+<button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">◐</button>
+<button class="back-to-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
+<script defer src="/js/script.js" th:src="@{/js/script.js}"></script>
 </body>
 </html>
