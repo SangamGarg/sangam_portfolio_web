@@ -1,5 +1,6 @@
 package sangamportfolioweb.sangamportfolioweb.websiteHome;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.Resource;
 import org.springframework.http.HttpHeaders;
@@ -36,6 +37,8 @@ import static sangamportfolioweb.sangamportfolioweb.utils.Constants.*;
 
 @Controller
 public class PortfolioWebsiteController {
+    @Value("${google.drive.resume.link}")
+    private String googleDriveResumeLink;
 
     @GetMapping("/")
     public String portfolio(Model model) {
@@ -43,7 +46,7 @@ public class PortfolioWebsiteController {
         model.addAttribute("workingAs", WORKING_AS);
         model.addAttribute("myExpInYear", MY_EXPERIENCE_IN_YEARS);
         model.addAttribute("myEmail", MY_EMAIL_ID);
-        model.addAttribute("resumegoogle", GOOGLE_RESUME_DRIVE);
+        model.addAttribute("resumegoogle", googleDriveResumeLink);
         model.addAttribute("titles", getTitles());
         model.addAttribute("social", getSocialMediaImgTagAttributes());
         model.addAttribute("projects", getProjectImgTagAttributes());
